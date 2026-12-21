@@ -518,7 +518,7 @@
 <div class="pin-overlay" id="pinOverlay">
   <div class="pin-box">
     <h3>🎛️ 主持人模式</h3>
-    <input type="tel" id="pinInput" maxlength="8" placeholder="輸入密碼" inputmode="numeric">
+    <input type="password" id="pinInput" maxlength="8" autocomplete="off" placeholder="輸入密碼" inputmode="numeric">
     <div class="pin-err" id="pinErr"></div>
     <button class="ok" onclick="checkPin()">進入</button>
     <button class="cancel" onclick="closePin()">取消</button>
@@ -586,7 +586,8 @@ const SAFETY_PRESET = {
 const SAFETY_DEFAULT_LEVEL = 'yellow';   // 主持人按下綠燈前，一律先顯示注意
 
 // ── ④ 主持人控制台密碼 ────────────────────────────────
-const HOST_PIN = '2026';
+//     密碼不放在網頁裡（任何人都看得到原始碼）。
+//     放在 Apps Script 的「專案設定 → 指令碼屬性 → HOST_PIN」，由雲端核對。
 
 // ── ⑤ QR Code 驗證用的暗碼（隨便打一串英數字就好，改了舊 QR 就失效）──
 const QR_SALT = 'wanshou-limpet-2026';
@@ -661,7 +662,7 @@ function loadLocal() {
 function saveLocal() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
 }
-function touch() { state.updatedAt = Date.now(); saveLocal(); pushRemote(); render(); }
+function touch() { state.updatedAt = Date.now(); hostDirty = true; saveLocal(); const p = pushRemote(); render(); return p; }
 
 /* ── QR Code 報到 ────────────────────────────────────── */
 const CK_KEY = 'ws_checkin_v1';
@@ -765,21 +766,43 @@ function renderCheckin(phase) {
 }
 
 /* ── 雲端同步 ────────────────────────────────────────── */
-let lastRemoteRaw = null;
 let hostHasPushed = false;   // 主持人改過之後就以自己的畫面為準，不再被雲端蓋回去
+let hostDirty = false;       // 主持人有改動還沒存上雲端，會一直重送
+let pushing = null;
+let lastSyncOk = 0;          // 最後一次成功讀到雲端的時間
+const SYNC_STALE_MS = 60000; // 超過這麼久沒讀到，就當作同步中斷
+const BOOT_AT = Date.now();
+
+function getHostPin() { try { return sessionStorage.getItem('ws_host_pin') || ''; } catch (e) { return ''; } }
+/** 遊客的畫面是不是跟著雲端 */
+function syncFresh() { return !SYNC_URL || Date.now() - lastSyncOk < SYNC_STALE_MS; }
+
+async function syncFetch(url, opt, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const res = await fetch(url, Object.assign({ cache: 'no-store', signal: c.signal }, opt));
+    const data = JSON.parse(await res.text());
+    if (!data || typeof data !== 'object') throw new Error('bad response');
+    return data;
+  } finally { clearTimeout(t); }
+}
+function postRemote(body) {
+  return syncFetch(SYNC_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ pin: getHostPin() }, body))
+  }, 20000);
+}
 
 async function pullRemote() {
   if (!SYNC_URL) return;
-  if (isHost && hostHasPushed) { syncStatus = 'on'; renderSyncBar(); return; }
+  if (isHost && hostDirty) return pushRemote();   // 還有沒送出的改動：重送，不要被舊資料蓋掉
   try {
-    const res = await fetch(SYNC_URL + '?key=activity_state&t=' + Date.now(), { cache: 'no-store' });
-    const raw = await res.text();
+    const remote = await syncFetch(SYNC_URL + '?t=' + Date.now(), {}, 12000);
+    if (hostDirty) return;                        // 讀取途中主持人又改了
+    lastSyncOk = Date.now();
     syncStatus = 'on';
-    if (raw === lastRemoteRaw) { renderSyncBar(); return; }
-    lastRemoteRaw = raw;
-    let remote = null;
-    try { remote = JSON.parse(raw); } catch (e) {}
-    if (remote && remote.updatedAt) {
+    if (!(isHost && hostHasPushed) && remote.updatedAt) {
       // 活動日期與流程（內容）大家都會收到
       if ('events' in remote) state.events = remote.events;
       if ('schedule' in remote) state.schedule = remote.schedule;
@@ -791,29 +814,46 @@ async function pullRemote() {
       }
       state.updatedAt = remote.updatedAt;
       saveLocal();
-      render();
-    } else {
-      renderSyncBar();
     }
   } catch (e) {
     syncStatus = 'err';
-    renderSyncBar();
   }
+  render();
 }
-async function pushRemote() {
-  if (!SYNC_URL || !isHost) return;
+
+/** 把主持人的狀態存上雲端；雲端回覆存好了才算成功。回傳 true／false */
+function pushRemote() {
+  if (!SYNC_URL || !isHost) return Promise.resolve(false);
+  if (!pushing) pushing = pushLoop().finally(() => { pushing = null; });
+  return pushing;
+}
+async function pushLoop() {
+  let ok = false;
   try {
-    await fetch(SYNC_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ pin: HOST_PIN, key: 'activity_state', value: state })
-    });
-    hostHasPushed = true;
-    syncStatus = 'on';
+    while (hostDirty) {            // 送出途中又按了別的，就再送一次最新的
+      const at = state.updatedAt;
+      syncStatus = 'saving';
+      const r = await postRemote({ value: state });
+      if (!r.ok) throw new Error(r.error || 'failed');
+      if (state.updatedAt === at) hostDirty = false;
+    }
+    hostHasPushed = true; lastSyncOk = Date.now(); syncStatus = 'on'; ok = true;
   } catch (e) {
     syncStatus = 'err';
   }
-  renderSyncBar();
+  render();
+  return ok;
+}
+
+/** 現在該顯示的燈號。綠燈只在「今天按的、而且同步正常」時才顯示，其他情況退回黃燈；紅燈一律保留 */
+function safetyLevel() {
+  const s = state.safety;
+  let lv = (s && SAFETY_PRESET[s.level]) ? s.level : SAFETY_DEFAULT_LEVEL;
+  if (lv === 'green') {
+    if (s.date !== tpNow().date) lv = 'yellow';
+    else if (!isHost && !syncFresh()) lv = 'yellow';
+  }
+  return lv;
 }
 
 /* ── 找出今天要顯示哪一場 ───────────────────────────── */
@@ -935,11 +975,13 @@ function render() {
   const card = document.getElementById('safetyCard');
   if (phase === 'live') {
     card.style.display = 'flex';
-    const lv = (state.safety && state.safety.level) || SAFETY_DEFAULT_LEVEL;
-    const p = SAFETY_PRESET[lv] || SAFETY_PRESET.yellow;
+    const lv = safetyLevel();
+    const p = SAFETY_PRESET[lv];
     card.className = 'safety-card ' + lv;
     document.getElementById('safetyTitle').textContent = p.title;
-    document.getElementById('safetyDesc').textContent = p.desc;
+    // 剛打開的前幾秒還在連線，不算中斷
+    const lost = !isHost && checkedInToday() && !syncFresh() && Date.now() - BOOT_AT > 8000;
+    document.getElementById('safetyDesc').textContent = lost ? '⚠️ 同步中斷，請聽現場講師指示' : p.desc;
   } else {
     card.style.display = 'none';
   }
@@ -1011,7 +1053,9 @@ function renderSyncBar() {
   else sync = '<span class="sync-dot off"></span>連線中...';
 
   if (!isHost) sync = checkedInToday()
-    ? '<span class="sync-dot on"></span>已報到 · 即時同步中'
+    ? (syncFresh() ? '<span class="sync-dot on"></span>已報到 · 即時同步中'
+       : lastSyncOk || Date.now() - BOOT_AT > 8000 ? '<span class="sync-dot err"></span>已報到 · 同步中斷，請聽現場講師'
+       : '<span class="sync-dot off"></span>已報到 · 連線中...')
     : '<span class="sync-dot off"></span>未掃碼 · 顯示預定時間表';
 
   document.getElementById('updateBar').innerHTML =
@@ -1036,7 +1080,9 @@ function renderHostPanel(curIdx) {
   document.getElementById('hpOffsetInfo').textContent = `目前平移：${state.offsetMin || 0} 分鐘`;
   document.getElementById('hpForceBtn').classList.toggle('on', state.forceToday === tpNow().date);
   document.getElementById('hpSyncInfo').textContent =
-    SYNC_URL ? (syncStatus === 'on' ? '✅ 已同步給現場所有人' : '⚠️ 同步連線異常，目前只在本機生效')
+    SYNC_URL ? (hostDirty ? (syncStatus === 'err' ? '⚠️ 還沒送出去，遊客看不到！會自動重試，請先用喊的' : '⏳ 正在同步...')
+                : syncStatus === 'on' ? '✅ 已同步給現場所有人'
+                : syncStatus === 'err' ? '⚠️ 連不到雲端，請檢查網路' : '⏳ 連線中...')
              : 'ℹ️ 尚未設定雲端同步，變更只在這支手機上生效';
 }
 
@@ -1055,7 +1101,7 @@ function hostStep(d) {
   touch();
 }
 function hostOffset(d) { state.offsetMin = (state.offsetMin || 0) + d; touch(); }
-function hostSafety(lv) { state.safety = { level: lv }; touch(); }
+function hostSafety(lv) { state.safety = { level: lv, date: tpNow().date }; touch(); }
 function hostNotice() {
   state.notice = document.getElementById('hpNotice').value.trim();
   touch();
@@ -1216,9 +1262,12 @@ function edSave() {
   state.events = evs;
   state.schedule = sts;
   render._scrolled = false;
-  touch();
+  const saved = touch();
   edLoad();
-  edMsg('✅ 已儲存' + (SYNC_URL ? '，並同步給現場所有人' : '（本機模式，只在這支手機生效）'));
+  if (!SYNC_URL) { edMsg('✅ 已儲存（本機模式，只在這支手機生效）'); return; }
+  edMsg('⏳ 正在同步...');
+  saved.then(ok => ok ? edMsg('✅ 已儲存，並同步給現場所有人')
+                      : edMsg('⚠️ 還沒送到雲端，會自動重試，請不要關掉這個頁面', true));
 }
 
 function edRestoreDefault() {
@@ -1233,13 +1282,28 @@ function edRestoreDefault() {
 /* ── 進入主持人模式：網址 ?host=1 或長按標題 1.2 秒 ── */
 function openPin() { document.getElementById('pinOverlay').classList.add('open'); document.getElementById('pinInput').focus(); }
 function closePin() { document.getElementById('pinOverlay').classList.remove('open'); document.getElementById('pinErr').textContent = ''; }
-function checkPin() {
-  if (document.getElementById('pinInput').value.trim() === HOST_PIN) {
-    sessionStorage.setItem('ws_host', '1');
-    closePin(); enableHost();
-  } else {
-    document.getElementById('pinErr').textContent = '密碼不正確';
+let pinBusy = false;
+async function checkPin() {
+  if (pinBusy) return;
+  const err = document.getElementById('pinErr'), pin = document.getElementById('pinInput').value.trim();
+  if (!pin) { err.textContent = '請輸入密碼'; return; }
+  pinBusy = true;
+  err.textContent = '核對中...';
+  try {
+    const r = await postRemote({ pin: pin, action: 'check' });
+    if (r.ok) {
+      sessionStorage.setItem('ws_host_pin', pin);
+      sessionStorage.setItem('ws_host', '1');
+      document.getElementById('pinInput').value = '';
+      closePin(); enableHost();
+    } else {
+      err.textContent = r.error === 'wrong pin' ? '密碼不正確'
+        : r.error === 'pin not set' ? '雲端還沒設定主持人密碼' : '雲端發生錯誤，請再試一次';
+    }
+  } catch (e) {
+    err.textContent = '連不到雲端，請檢查網路再試';
   }
+  pinBusy = false;
 }
 function enableHost() {
   isHost = true;
@@ -1253,6 +1317,7 @@ function closeHost() {
 }
 
 (function initHostEntry() {
+  if (!getHostPin()) sessionStorage.removeItem('ws_host');   // 舊版登入沒有存密碼，要重新登入
   const params = new URLSearchParams(location.search);
   if (sessionStorage.getItem('ws_host') === '1') { setTimeout(enableHost, 100); return; }
   if (params.get('host') === '1') { setTimeout(openPin, 300); }
