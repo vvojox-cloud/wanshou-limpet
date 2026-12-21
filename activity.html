@@ -579,11 +579,11 @@ const SCHEDULE_DEFAULT = [
 
 // ── ③ 預設安全燈號（主持人可在現場用控制台即時改）────────
 const SAFETY_PRESET = {
-  green:  { title: '採集條件良好', desc: '今日潮位適合，浪況平穩，請跟隨講師進行採集' },
-  yellow: { title: '請特別注意',   desc: '浪況或潮位變化中，請留在講師視線範圍內' },
+  green:  { title: '主持人已確認可以下礁', desc: '請跟隨講師，不要離開講師視線範圍' },
+  yellow: { title: '下礁前請看現場風浪', desc: '請聽從講師指示，留在講師視線範圍內' },
   red:    { title: '暫停採集',     desc: '請立即回到岸上，聽從工作人員指示' },
 };
-const SAFETY_DEFAULT_LEVEL = 'green';
+const SAFETY_DEFAULT_LEVEL = 'yellow';   // 主持人按下綠燈前，一律先顯示注意
 
 // ── ④ 主持人控制台密碼 ────────────────────────────────
 const HOST_PIN = '2026';
@@ -936,7 +936,7 @@ function render() {
   if (phase === 'live') {
     card.style.display = 'flex';
     const lv = (state.safety && state.safety.level) || SAFETY_DEFAULT_LEVEL;
-    const p = SAFETY_PRESET[lv] || SAFETY_PRESET.green;
+    const p = SAFETY_PRESET[lv] || SAFETY_PRESET.yellow;
     card.className = 'safety-card ' + lv;
     document.getElementById('safetyTitle').textContent = p.title;
     document.getElementById('safetyDesc').textContent = p.desc;

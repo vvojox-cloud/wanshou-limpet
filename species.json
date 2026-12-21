@@ -6,7 +6,7 @@
     "image": "images/species/limpet-taiwan.jpg",
     "habitat": "潮間帶岩礁區高至中潮帶",
     "desc": "殼呈扁平橢圓形，表面有黃綠色底與褐色斑紋。肉質微苦帶甘，是北海岸常見的食用笠螺。",
-    "rule": "殼徑大於 3 公分才可採集。春夏繁殖季（3-5月）請勿採集。",
+    "rule": "用尺量殼最長處，滿 3 公分才可採。下礁前請看現場風浪。",
     "canHarvest": true,
     "danger": false
   },
@@ -17,7 +17,7 @@
     "image": "images/species/limpet-oriental.jpg",
     "habitat": "潮間帶岩礁區中至低潮帶",
     "desc": "殼較高呈斗笠狀，表面常有明顯的放射狀刻紋。肉質鮮甜脆口，極受歡迎。",
-    "rule": "殼徑大於 3 公分才可採集。春夏繁殖季（3-5月）請勿採集。",
+    "rule": "用尺量殼最長處，滿 3 公分才可採。下礁前請看現場風浪。",
     "canHarvest": true,
     "danger": false
   },
@@ -28,8 +28,8 @@
     "image": "images/species/nerita.jpg",
     "habitat": "潮間帶岩礁區，常群聚於石縫中",
     "desc": "殼厚實呈半球形，殼口有齒狀突起。種類繁多，是潮間帶最常見的螺類之一。",
-    "rule": "全年開放採集，但請適量採集，維持生態平衡。",
-    "canHarvest": true,
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
+    "canHarvest": false,
     "danger": false
   },
   {
@@ -39,8 +39,8 @@
     "image": "images/species/turbo-pearl.jpg",
     "habitat": "潮間帶至淺海岩礁區",
     "desc": "殼厚且有顆粒狀突起，口蓋呈半球形且有美麗的珍珠光澤，俗稱「海豬肉」。",
-    "rule": "全年開放採集，但請適量採集，維持生態平衡。",
-    "canHarvest": true,
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
+    "canHarvest": false,
     "danger": false
   },
   {
@@ -50,8 +50,8 @@
     "image": "images/species/turbo-black.jpg",
     "habitat": "潮間帶中低潮帶岩礁",
     "desc": "殼呈圓錐形，顏色偏黑或深灰，底面平坦。以岩石上的微細藻類為食。",
-    "rule": "全年開放採集，但請適量採集，維持生態平衡。",
-    "canHarvest": true,
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
+    "canHarvest": false,
     "danger": false
   },
   {
@@ -61,8 +61,8 @@
     "image": "images/species/turbo-green.jpg",
     "habitat": "潮間帶岩礁或礫石區",
     "desc": "殼表有如草蓆般的顆粒排列，因此得名。常見於潮池邊緣。",
-    "rule": "全年開放採集，但請適量採集，維持生態平衡。",
-    "canHarvest": true,
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
+    "canHarvest": false,
     "danger": false
   },
   {
@@ -72,8 +72,8 @@
     "image": "images/species/rock-snail.jpg",
     "habitat": "潮間帶中潮帶岩礁區",
     "desc": "殼呈紡錘形，表面有明顯的疣狀或棘刺突起。是肉食性螺類，會捕食藤壺或其他雙殼貝。",
-    "rule": "全年開放採集，但請適量採集，維持生態平衡。",
-    "canHarvest": true,
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
+    "canHarvest": false,
     "danger": false
   },
   {
@@ -83,7 +83,7 @@
     "image": "images/species/cowrie-yellow.jpg",
     "habitat": "潮間帶低潮帶至淺海",
     "desc": "殼呈金黃色，邊緣不規則，古代曾作為貨幣使用。活體時外套膜會包覆整個外殼。",
-    "rule": "請勿採集，僅供觀賞，維持生態多樣性。",
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
     "canHarvest": false,
     "danger": false
   },
@@ -94,7 +94,7 @@
     "image": "images/species/cowrie-arabic.jpg",
     "habitat": "潮間帶低潮帶至淺海礁岩區",
     "desc": "體型較大，殼面有類似阿拉伯文字的複雜花紋，非常美麗且具有觀賞價值。",
-    "rule": "請勿採集，僅供觀賞，維持生態多樣性。",
+    "rule": "觀察即可，不要採。看完請讓牠留在原地。",
     "canHarvest": false,
     "danger": false
   },
@@ -105,7 +105,7 @@
     "image": "images/species/conus-textile.jpg",
     "habitat": "潮間帶低潮帶至珊瑚礁區",
     "desc": "殼面有美麗的幾何帳篷狀花紋。是肉食性且具有強烈神經毒素的危險生物。",
-    "rule": "極度危險！絕對禁止觸碰與採集，若發現請保持距離並通報導覽員。",
+    "rule": "有毒，不要碰！請保持距離並通知導覽員。被刺到立刻打 119。",
     "canHarvest": false,
     "danger": true
   }

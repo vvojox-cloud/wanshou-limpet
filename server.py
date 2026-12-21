@@ -19,8 +19,8 @@ SPECIES_IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "imag
 
 # 修改點 1：加入 img_prefix 讓 Python 知道要找哪個英文檔名
 SPECIES_DB = {
-    "花笠螺":    {"img_prefix": "limpet-taiwan", "latinName": "Cellana toreuma", "category": "笠螺類", "canHarvest": True, "danger": False, "description": "殼面圓潤黃綠褐色，無明顯放射紋，帶苦味回甘，在地稱苦丕仔。", "advice": "採集殼徑3cm以上，春季3-5月禁採。"},
-    "斗笠螺":    {"img_prefix": "limpet-oriental", "latinName": "Cellana grata", "category": "笠螺類", "canHarvest": True, "danger": False, "description": "殼面有清楚放射條紋，灰褐色，肉質鮮甜爽脆，俗稱丕仔。", "advice": "採集殼徑3cm以上，春季3-5月禁採。"},
+    "花笠螺":    {"img_prefix": "limpet-taiwan", "latinName": "Cellana toreuma", "category": "笠螺類", "canHarvest": True, "danger": False, "description": "殼面圓潤黃綠褐色，無明顯放射紋，帶苦味回甘，在地稱苦丕仔。", "advice": "採集殼徑3cm以上。"},
+    "斗笠螺":    {"img_prefix": "limpet-oriental", "latinName": "Cellana grata", "category": "笠螺類", "canHarvest": True, "danger": False, "description": "殼面有清楚放射條紋，灰褐色，肉質鮮甜爽脆，俗稱丕仔。", "advice": "採集殼徑3cm以上。"},
     "蜑螺":      {"img_prefix": "nerita", "latinName": "Nerita sp.", "category": "蜑螺類", "canHarvest": False, "danger": False, "description": "黑褐色半球形，殼面平滑，是中角灣礁岸最常見的螺類之一。", "advice": "請勿採集，觀察即可。"},
     "珠螺":      {"img_prefix": "turbo-pearl", "latinName": "Turbo bruneus", "category": "鐘螺類", "canHarvest": False, "danger": False, "description": "殼口內側有美麗的藍綠色珍珠光澤，口蓋厚重圓滑。", "advice": "請勿採集，可輕拿觀察後放回。"},
     "黑鐘螺":    {"img_prefix": "turbo-black", "latinName": "Omphalius nigerrimus", "category": "鐘螺類", "canHarvest": False, "danger": False, "description": "黑色圓錐螺旋形，表面有顆粒突起，口蓋內側帶珍珠光澤。", "advice": "請勿採集，注意礁石濕滑。"},

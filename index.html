@@ -90,12 +90,12 @@
 
     header {
       background: linear-gradient(180deg, #0a1f38 0%, var(--navy) 100%);
-      padding: 20px 16px 12px;
+      padding: 8px 16px;
       text-align: center;
       border-bottom: 1px solid var(--card-border);
     }
-    .header-title { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.02em; }
-    .header-sub { font-size: 0.75rem; color: var(--text-dim); margin-top: 6px; letter-spacing: 0.05em; }
+    .header-title { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; }
+    .header-sub { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; letter-spacing: 0.05em; }
 
     nav {
       background: rgba(13,43,78,0.95);
@@ -138,25 +138,33 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
-    .activity-floater {
-      position: fixed;
-      top: 130px;
-      left: 16px;
-      background: rgba(232, 130, 90, 0.95);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      z-index: 60;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
-      border: 1px solid rgba(255,255,255,0.3);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    /* ── 首屏安全資訊 ── */
+    .now-card { background: #0a1f38; border: 2px solid #fbbf24; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+    .now-card.red { border-color: #ef4444; background: #3b0d12; }
+    .now-card.gray { border-color: #94a3b8; background: #1b2838; }
+    .now-card.yellow { border-color: #fbbf24; }
+    .now-card.green { border-color: #2ecc8e; background: #08301f; }
+    .now-card.red .now-main { color: #ffc9c9; } .now-card.gray .now-main { color: #e2e8f0; } .now-card.green .now-main { color: #b7f7d8; }
+    .now-main { font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #ffe08a; }
+    .now-line { font-size: 1.125rem; font-weight: 700; line-height: 1.5; margin-top: 6px; color: #fff; }
+    .now-note { font-size: 0.85rem; line-height: 1.5; margin-top: 4px; color: #d5e3f2; }
+    .now-note a { color: #9fd3ff; }
+    .now-size { color: #9ff0cb; }
+    .sos-row, .go-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .big-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 8px; border-radius: 12px; border: none; font-family: inherit; font-size: 1.125rem; font-weight: 800; text-decoration: none; cursor: pointer; color: #fff; text-align: center; }
+    .big-btn.sos { background: #b91c1c; }
+    .big-btn.go { background: #1a6b4a; }
+    .go-row { margin: 0 0 12px; }
+    .trip-card-btn { width: 100%; background: #b4491f; margin-top: 10px; }
+
+    /* ── 3 公分比對圈校正 ── */
+    .ruler-msg { font-size: 1.125rem; font-weight: 800; line-height: 1.5; color: #ffe08a; }
+    .cal-box { margin-top: 12px; border-top: 1px solid var(--card-border); padding-top: 12px; }
+    .cal-card { height: 110px; margin: 12px 0; position: relative; left: 50%; transform: translateX(-50%); border: 2px dashed #fbbf24; border-radius: 10px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #ffe08a; text-align: center; }
+    .cal-ctl { display: flex; align-items: center; gap: 10px; }
+    .cal-ctl input { flex: 1; min-width: 0; height: 48px; }
+    .cal-ctl button { width: 52px; height: 48px; border-radius: 10px; border: 1px solid var(--card-border); background: #1e5a8e; color: #fff; font-size: 1.4rem; font-weight: 800; cursor: pointer; }
+    .cal-ring { box-sizing: content-box; border: 3px solid var(--algae); border-radius: 50%; margin: 14px auto 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
 
     .section-hero { text-align: center; padding: 16px 0; }
     .section-hero-icon { font-size: 3rem; margin-bottom: 8px; }
@@ -473,22 +481,6 @@
     .trip-btn-close { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: var(--text-dim); font-size: 0.85rem; padding: 14px 18px; border-radius: 12px; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
     .trip-btn-close:hover { background: rgba(255,255,255,0.13); }
     .trip-note { text-align: center; font-size: 0.68rem; color: rgba(168,192,216,0.55); margin: 10px 18px 0; line-height: 1.7; }
-
-    .trip-trigger {
-      position: fixed; bottom: 88px; left: 16px; z-index: 80;
-      background: linear-gradient(135deg, #e8825a, #d4643a);
-      color: white; border: none; border-radius: 20px; padding: 9px 16px;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      box-shadow: 0 3px 14px rgba(232,130,90,0.5);
-      display: flex; align-items: center; gap: 6px;
-      animation: triggerPulse 2.8s ease-in-out infinite;
-      transition: transform 0.15s;
-    }
-    .trip-trigger:hover { transform: scale(1.05); }
-    @keyframes triggerPulse {
-      0%,100% { box-shadow: 0 3px 14px rgba(232,130,90,0.5); }
-      50%      { box-shadow: 0 3px 22px rgba(232,130,90,0.82); }
-    }
 
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,30,55,0.97); backdrop-filter: blur(12px); border-top: 1px solid var(--card-border); display: flex; justify-content: space-around; align-items: center; padding: 8px 0 12px; z-index: 90; }
     .bottom-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; cursor: pointer; color: var(--text-dim); font-size: 0.65rem; padding: 4px 8px; text-decoration: none; }
@@ -1339,12 +1331,8 @@
 
 <header>
   <div class="header-title">🐚 笠螺採集導覽</div>
-  <div class="header-sub">萬壽社區發展協會 · 金山中角灣</div>
+  <div class="header-sub">凸丕仔是金山人對笠螺的叫法 · 萬壽社區發展協會</div>
 </header>
-
-<a href="activity.html" class="activity-floater" onclick="trackEvent('導覽','activity_click','活動進程浮動按鈕')">
-  📍 點此查看活動進程 ➔
-</a>
 
 <nav>
   <div class="nav-inner">
@@ -1359,12 +1347,22 @@
 
   <!-- ══ TAB 1: 天氣動態 ══ -->
   <div id="tab-weather" class="tab-panel active">
-    <video class="media-content" src="intro-video.mp4" autoplay loop muted playsinline controls></video>
-
-    <div class="section-hero" style="padding-top: 0;">
-      <div class="section-hero-icon">⛵</div>
-      <div class="section-hero-title">中角灣即時資訊與安全</div>
-      <div class="section-hero-sub">天氣潮汐 · 海域安全</div>
+    <!-- 首屏：先看安全 -->
+    <div class="now-card gray" id="nowCard">
+      <div class="now-main" id="lampMain">？ 資料讀取中，先不要下礁</div>
+      <div class="now-note" id="lampWhy" style="font-size:1rem;"></div>
+      <div class="now-line" id="nowTide">🌊 乾潮時間計算中…</div>
+      <div class="now-line"><span id="nowTemp">🌡️ 溫度讀取中</span>・<span id="nowWave">浪高讀取中</span></div>
+      <div class="now-note" id="nowWaveNote">浪高是外海浮標實測。下礁前再看一次現場浪況，礁石濕滑，不要背對海</div>
+      <div class="now-line now-size" id="nowSize"></div>
+      <div class="sos-row">
+        <a class="big-btn sos" href="tel:118">📞 118 海巡</a>
+        <a class="big-btn sos" href="tel:119">🚑 119 救護</a>
+      </div>
+    </div>
+    <div class="go-row">
+      <button type="button" class="big-btn go" onclick="trackEvent('導覽','species_click','物種辨識');window.location.href='species.html'">📷 這是什麼螺</button>
+      <button type="button" class="big-btn go" onclick="switchTab('collection', null, 'bnav-collection');window.scrollTo(0,0)">📏 有沒有 3 公分</button>
     </div>
 
     <div class="card">
@@ -1388,8 +1386,8 @@
         </div>
       </div>
       <div class="weather-item" style="margin-top:10px; background: rgba(0,0,0,0.1);">
-        <div class="weather-item-label">⚓ 採集評估</div>
-        <div class="weather-item-value" id="wxAdvice" style="color: var(--coral-light); font-size: 0.9rem;">評估中...</div>
+        <div class="weather-item-label">⚓ 提醒</div>
+        <div class="weather-item-value" id="wxAdvice" style="color: #ffe08a; font-size: 0.95rem;">下礁前請看現場風浪，並查<a href="https://www.cwa.gov.tw/V8/C/M/OBS_Marine.html" target="_blank" rel="noopener" style="color:#9fd3ff;">氣象署海況</a></div>
       </div>
     </div>
 
@@ -1424,13 +1422,13 @@
         <div class="lc-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="lc-grid" id="lcGrid"></div>
         <div class="lc-legend">
-          <span class="lc-lg spring">大潮</span>潮差最大、退得最遠，適合採集
+          <span class="lc-lg spring">大潮</span>潮差最大、退得最遠
           <span class="lc-lg neap">小潮</span>潮差小
           <span style="opacity:.75;">月亮圖示為當日月相（初一朔、十五望）</span>
         </div>
       </div>
       <div id="tideDateLabel" style="font-size:0.8rem;color:var(--algae);margin-bottom:8px;display:none;"></div>
-      <div id="safetyBadge" class="safety-badge green">
+      <div id="safetyBadge" class="safety-badge yellow">
         <div class="safety-dot"></div>
         <span id="safetyText">確認中...</span>
       </div>
@@ -1452,7 +1450,8 @@
         <div style="font-size:0.8rem;color:var(--text-dim);grid-column:1/-1;text-align:center;padding:8px;">載入潮汐資料中…</div>
       </div>
       <div class="highlight-box" style="margin-top:12px;">
-        ⏰ 建議採集時段：退潮後 1 小時（潮高 &lt; 30cm）至潮水回漲前
+        ⏰ 只看潮位：白天乾潮前 1.5 小時到乾潮。乾潮一過就開始漲潮，請準備退回岸上。<br>
+        <span id="tideCalInfo">潮汐時間是預測值，請以現場為準。</span>
       </div>
       <div class="tide-source-row">
         <span id="tideUpdateTime">—</span>
@@ -1462,10 +1461,16 @@
 
     <div class="card">
       <div class="card-title"><span class="card-icon">⚠️</span>離岸流安全教育</div>
-      <img class="media-content" src="rip-current.jpg" alt="離岸流示意圖">
+      <img class="media-content" src="rip-current.jpg" alt="離岸流示意圖" loading="lazy">
       <div style="font-size:0.85rem;color:var(--text-dim);line-height:1.7;">
         離岸流是從海岸向外海流動的強勁水流，速度可達 <strong>每秒 2 公尺</strong>。中角灣礁石縫隙處特別容易形成離岸流。若不幸被捲入，<strong style="color:#ef4444;">切勿頂著水流游</strong>，應保持冷靜，斜向（平行海岸）游出流速帶後再游回岸邊。
       </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="card-icon">🐚</span>凸丕仔小旅行</div>
+      <div style="font-size:1rem;line-height:1.7;">跟著在地人看潮間帶、吃凸丕仔料理、做粉彩手作。每人 699 元（含保險），4 人成團。</div>
+      <button type="button" class="big-btn trip-card-btn" onclick="trackEvent('推廣','trip_popup_open','首頁卡片');openTrip()">看行程與 LINE 報名</button>
     </div>
   </div>
 
@@ -1476,17 +1481,26 @@
       <div class="section-hero-title">正確採集與規範</div>
       <div class="section-hero-sub">永續共生 · 保護海洋</div>
     </div>
-    <video class="media-content" src="collect-video.mp4" controls></video>
+    <video class="media-content" src="collect-video.mp4" poster="collect-poster.jpg" preload="none" playsinline controls></video>
     <div class="card">
-      <div class="card-title"><span class="card-icon">📏</span>大小規範 (手機螢幕 3 公分)</div>
-      <div class="size-demo">
-        <div class="size-circle">
-          <div class="size-ring" style="width:3cm; height:3cm; border-color:var(--algae); color:var(--algae);"><span>3cm</span></div>
-          <div class="size-label">✅ 最低標準 (請以螢幕實際大小比對)</div>
-        </div>
+      <div class="card-title"><span class="card-icon">📏</span>滿 3 公分才能採</div>
+      <div class="ruler-msg">請用尺量，殼最長的地方滿 3 公分才能採。</div>
+      <div style="font-size:1rem;color:#d5e3f2;line-height:1.7;margin-top:6px;">不到 3 公分請輕輕放回原來的礁石。</div>
+      <div id="ringView" hidden>
+        <div class="cal-ring" id="calRing"><span>3 公分</span></div>
+        <div style="font-size:0.95rem;color:#d5e3f2;line-height:1.7;text-align:center;">比圓圈的<strong>內緣</strong>，用眼睛隔空比，不要把濕的貝殼壓在螢幕上。現場以小尺為準。</div>
       </div>
-      <div style="font-size:0.85rem;color:var(--text-dim);line-height:1.7;margin-top:12px;">
-        請將找到的笠螺直接放在螢幕上的圓圈比對。若小於這個圓圈（3公分），請輕輕放回原礁石，讓牠繼續生長。
+      <div id="ringPaused" hidden style="font-size:0.95rem;color:#ffe08a;margin-top:10px;">畫面放大或轉向了，圓圈先隱藏。恢復原狀就會出現，或重新校正。</div>
+      <button type="button" class="big-btn go" id="calOpen" style="width:100%;margin-top:12px;" onclick="calToggle()">沒帶尺？校正螢幕比對圈</button>
+      <div class="cal-box" id="calBox" hidden>
+        <div style="font-size:1rem;line-height:1.7;">請在家或岸上先校正：<br>1. 把悠遊卡<strong>直放</strong>在下面的框上。<br>2. 用拉桿或＋－，讓框的寬度和卡片<strong>短邊（5.4 公分）</strong>一樣寬。<br>3. 按「對齊了」。</div>
+        <div class="cal-card" id="calCard">卡片短邊<br>5.4 公分</div>
+        <div class="cal-ctl">
+          <button type="button" aria-label="縮小" onclick="calStep(-0.5)">－</button>
+          <input type="range" id="calRange" min="180" max="360" step="0.5" aria-label="調整框的寬度" oninput="calDraw()">
+          <button type="button" aria-label="放大" onclick="calStep(0.5)">＋</button>
+        </div>
+        <button type="button" class="big-btn go" style="width:100%;margin-top:12px;" onclick="calSave()">對齊了</button>
       </div>
     </div>
     <div class="card">
@@ -1517,7 +1531,7 @@
       <div class="section-hero-title">在地笠螺料理</div>
       <div class="section-hero-sub">品嚐海的滋味</div>
     </div>
-    <img class="media-content" src="recipe.jpg" alt="笠螺料理食譜">
+    <img class="media-content" src="recipe.jpg" alt="笠螺料理食譜" loading="lazy">
     <div class="card">
       <div class="card-title"><span class="card-icon">🧑‍🍳</span>台灣常見料理方式</div>
       <div class="step-list">
@@ -1553,6 +1567,7 @@
       <div class="section-hero-title">中角灣採集文化</div>
       <div class="section-hero-sub">在地記憶 · 世代傳承</div>
     </div>
+    <video class="media-content" src="intro-video.mp4" poster="intro-poster.jpg" preload="none" playsinline controls></video>
     <div class="card">
       <div class="timeline">
         <div class="tl-item">
@@ -1569,11 +1584,6 @@
 
 </main>
 
-<!-- ══ 小旅行觸發按鈕 ══ -->
-<button class="trip-trigger" onclick="trackEvent('推廣','trip_popup_open','觸發按鈕');openTrip()">
-  🐚 凸丕仔小旅行
-</button>
-
 <!-- ══ 小旅行彈出視窗 ══ -->
 <div class="trip-overlay" id="tripOverlay" style="display:none;" onclick="handleOverlayClick(event)">
   <div class="trip-sheet" id="tripSheet">
@@ -1584,15 +1594,15 @@
       <button class="trip-arrow trip-arrow-next" onclick="tripSlide(1)">&#8250;</button>
       <div class="trip-slider" id="tripSlider">
         <div class="trip-slide">
-          <img src="trip-poster.jpg" alt="活動海報">
+          <img data-src="trip-poster.jpg" alt="活動海報">
           <div class="trip-slide-caption">🌊 中角灣凸丕仔體驗</div>
         </div>
         <div class="trip-slide">
-          <img src="trip-activity.jpg" alt="採集活動">
+          <img data-src="trip-activity.jpg" alt="採集活動">
           <div class="trip-slide-caption">🐚 笠螺採集・海洋教育</div>
         </div>
         <div class="trip-slide">
-          <img src="trip-food.jpg" alt="丕仔料理">
+          <img data-src="recipe.jpg" alt="丕仔料理">
           <div class="trip-slide-caption">🍽️ 凸丕仔料理・粉彩手作</div>
         </div>
       </div>
@@ -1644,17 +1654,6 @@
       👥 每梯次上限 20 人，歡迎親子、銀髮團體報名
     </p>
   </div>
-</div>
-
-<div onclick="trackEvent('導覽','species_click','物種辨識');window.location.href='species.html'" style="
-  position:fixed;bottom:100px;right:16px;z-index:50;
-  background:#1a6b4a;color:white;
-  border-radius:16px 16px 4px 16px;
-  padding:14px 16px;max-width:185px;
-  font-size:16px;font-weight:700;line-height:1.5;
-  box-shadow:0 4px 16px rgba(0,0,0,0.35);cursor:pointer;">
-  📷 拍下生物照片<br>
-  <span style="font-size:13px;font-weight:400;opacity:0.9;">我來幫您辨識物種！</span>
 </div>
 
 <div class="bottom-nav">
@@ -1709,107 +1708,306 @@ function getWxIcon(desc) {
 }
 async function loadWeather() {
   try {
-    const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=${CWA_KEY}&locationName=新北市&elementName=Wx,PoP,CI`;
+    // 金山區逐時預報（溫度是真正的預報值，不再用天氣字樣推估）
+    const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-D0047-069?Authorization=${CWA_KEY}&LocationName=${encodeURIComponent('金山區')}&ElementName=${encodeURIComponent('溫度,舒適度指數,3小時降雨機率,天氣現象')}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('Network error');
     const json = await res.json();
-    const loc = json.records.location[0];
-    const elements = {};
-    loc.weatherElement.forEach(e => elements[e.elementName] = e.time[0].parameter);
-    const wx = elements['Wx']?.parameterName || '--';
-    const pop = elements['PoP']?.parameterName || '--';
-    const ci = elements['CI']?.parameterName || '--';
-    document.getElementById('wxIcon').textContent = getWxIcon(wx);
-    document.getElementById('wxDesc').textContent = wx;
-    document.getElementById('wxRain').textContent = pop + '%';
-    document.getElementById('wxComfort').textContent = ci;
-    const tempMap = { '晴': '26–30°C', '多雲': '24–28°C', '陰': '22–26°C', '雨': '20–24°C' };
-    let temp = '22–28°C';
-    for (const [k, v] of Object.entries(tempMap)) { if (wx.includes(k)) { temp = v; break; } }
-    document.getElementById('wxTemp').textContent = temp;
-    const rainChance = parseInt(pop) || 0;
-    let advice = '天氣良好，適合前往採集';
-    let adviceColor = 'var(--algae)';
-    if (rainChance > 50) { advice = '天氣偏差，請謹慎評估'; adviceColor = '#ef4444'; }
-    else if (rainChance > 20) { advice = '可能降雨，請攜帶雨具'; adviceColor = '#fbbf24'; }
-    document.getElementById('wxAdvice').textContent = advice;
-    document.getElementById('wxAdvice').style.color = adviceColor;
-  } catch(e) { document.getElementById('wxDesc').textContent = '資料連線中...'; }
+    const els = {};
+    json.records.Locations[0].Location[0].WeatherElement.forEach(e => { els[e.ElementName] = e.Time; });
+    const now = Date.now();
+    // 逐時資料取最接近現在的一筆；3 小時資料取涵蓋現在的一段
+    const hourly = name => {
+      const t = (els[name] || []).slice().sort((a, b) => Math.abs(new Date(a.DataTime) - now) - Math.abs(new Date(b.DataTime) - now))[0];
+      return t && Math.abs(new Date(t.DataTime) - now) <= 2 * 3600000 ? t.ElementValue[0] : null;
+    };
+    const period = name => {
+      const t = (els[name] || []).find(x => new Date(x.StartTime) <= now && now < new Date(x.EndTime));
+      return t ? t.ElementValue[0] : null;
+    };
+    const temp = hourly('溫度')?.Temperature, ci = hourly('舒適度指數')?.ComfortIndexDescription;
+    const wx = period('天氣現象')?.Weather, pop = period('3小時降雨機率')?.ProbabilityOfPrecipitation;
+    if (temp === undefined) throw new Error('no temperature');
+    // 現在到未來 3 小時都有天氣資料，才算讀取成功
+    const slots = (els['天氣現象'] || []).filter(x => new Date(x.StartTime) < now + 3 * 3600000 && new Date(x.EndTime) > now);
+    const covered = slots.length && Math.min(...slots.map(x => +new Date(x.StartTime))) <= now && Math.max(...slots.map(x => +new Date(x.EndTime))) >= now + 3 * 3600000;
+    LAMP.wx = covered ? { at: now, thunder: slots.some(x => String(x.ElementValue[0].Weather).includes('雷')) } : null;
+    document.getElementById('wxTemp').textContent = temp + '°C';
+    document.getElementById('nowTemp').textContent = '🌡️ ' + temp + '°C';
+    document.getElementById('wxIcon').textContent = getWxIcon(wx || '');
+    document.getElementById('wxDesc').textContent = wx || '--';
+    document.getElementById('wxRain').textContent = (pop ?? '--') + '%';
+    document.getElementById('wxComfort').textContent = ci || '--';
+  } catch(e) {
+    document.getElementById('wxDesc').textContent = '暫時讀不到氣象署資料';
+    document.getElementById('nowTemp').textContent = '🌡️ 溫度讀不到';
+    LAMP.wx = null;
+  }
+  updateLamp();
 }
 
+// ── 下礁安全燈號 ─────────────────────────────────────
+// 門檻（建議值，要調整改這裡就好）
+const LAMP_RULE = {
+  waveRed: 1.5, waveYellow: 1.0, swellPeriod: 9,   // 浪高(公尺)、長浪週期(秒)
+  gustRed: 7, gustYellow: 5,                       // 陣風(級)
+  tideRed: 60, tideYellow: 30,                     // 潮高(公分)
+  sunriseAfter: 30, sunsetBefore: 60,              // 日出後、日落前(分鐘)
+  staleHours: 3                                    // 超過幾小時沒更新算沒資料
+};
+const LAMP = { wx: null, sea: [], warn: null, tideOfficial: false };
+
+/** 純判斷：輸入現況，回傳燈號與原因。由嚴到寬，先符合的先用 */
+function judgeLamp(x, R = LAMP_RULE) {
+  const danger = [], wait = [], miss = [], care = [];
+  if (x.warn === null) miss.push('特報');
+  else if (x.warn.length) danger.push(x.warn.join('、') + '特報');
+  if (x.thunder === null) miss.push('天氣預報');
+  else if (x.thunder) danger.push('3 小時內可能打雷');
+  if (x.wave === null) miss.push('浪高');
+  else if (x.wave >= R.waveRed) danger.push(`浪高 ${x.wave.toFixed(1)} 公尺`);
+  else if (x.wave >= R.waveYellow && x.period !== null && x.period >= R.swellPeriod) danger.push('有長浪');
+  else if (x.wave >= R.waveYellow) care.push(`浪高 ${x.wave.toFixed(1)} 公尺`);
+  if (x.gust === null) miss.push('風力');
+  else if (x.gust >= R.gustRed) danger.push(`陣風 ${x.gust} 級`);
+  else if (x.gust >= R.gustYellow) care.push(`陣風 ${x.gust} 級`);
+  if (x.dark) wait.push('天色太暗');
+  if (x.tide >= R.tideRed) wait.push('潮位偏高');
+  else if (x.tide >= R.tideYellow) care.push('潮位還沒退夠');
+  if (x.rising) care.push('正在漲潮');
+  if (!x.tideOfficial) miss.push('官方潮汐');
+  if (x.stations < 2) care.push('只有一個浮標有資料');
+  if (danger.length) return { lv: 'red', main: '✕ 海況危險，不要下礁', why: danger };
+  if (wait.length) return { lv: 'red', main: '✕ 現在不要下礁', why: wait };
+  if (miss.length) return { lv: 'gray', main: '？ 資料不足，不要下礁', why: ['讀不到' + miss.join('、')] };
+  if (care.length) return { lv: 'yellow', main: '！ 小心，有導覽員帶才下礁', why: care };
+  return { lv: 'green', main: '✓ 潮位和風浪適合', why: ['下礁前再看一次現場'] };
+}
+function updateLamp() {
+  const today = todayStr(), now = nowCSTHour() * 60 + nowCSTMinute(), sun = sunTimes(today), R = LAMP_RULE, ms = Date.now();
+  const fresh = t => ms - t <= R.staleHours * 3600000;
+  const sea = LAMP.sea.filter(s => fresh(s.ms));
+  const max = k => { const v = sea.map(s => s[k]).filter(n => isFinite(n)); return v.length ? Math.max(...v) : null; };
+  const whole = sea.filter(s => isFinite(s.h) && isFinite(s.gust)).length;
+  const h = TIDE.at(ms);
+  // 長浪逐站判斷，不把甲站的浪高和乙站的週期混在一起
+  const swell = sea.filter(s => s.h >= R.waveYellow && isFinite(s.period)).map(s => s.period);
+  const r = judgeLamp({
+    warn: LAMP.warn && fresh(LAMP.warn.at) ? LAMP.warn.list : null,
+    thunder: LAMP.wx && fresh(LAMP.wx.at) ? LAMP.wx.thunder : null,
+    wave: max('h'), period: swell.length ? Math.max(...swell) : null, gust: max('gust'), stations: whole,
+    dark: now < sun.rise + R.sunriseAfter || now > sun.set - R.sunsetBefore,
+    tide: h, rising: TIDE.at(ms + 180000) > TIDE.at(ms - 180000), tideOfficial: LAMP.tideOfficial
+  });
+  document.getElementById('nowCard').className = 'now-card ' + r.lv;
+  document.getElementById('lampMain').textContent = r.main;
+  document.getElementById('lampWhy').textContent = r.why.join('、') + (r.lv === 'yellow' ? '。自己來的請在岸上看' : '');
+  document.getElementById('nowSize').textContent = r.lv === 'yellow' || r.lv === 'green' ? '📏 笠螺滿 3 公分才可採' : '';
+  const w = sea.filter(s => isFinite(s.h)).sort((a, b) => b.h - a.h)[0];
+  document.getElementById('nowWave').textContent = w ? `浪 ${w.h.toFixed(1)}m（${new Date(w.ms + 8 * 3600000).toISOString().slice(11, 16)}）` : '浪高讀不到';
+}
+
+// 富貴角、龍洞兩個浮標的實測（氣象署 O-B0075-001）
+async function loadWave() {
+  const one = async id => {
+    const res = await fetch(`https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-B0075-001?Authorization=${CWA_KEY}&StationID=${id}`);
+    if (!res.ok) throw new Error('buoy');
+    let j = await res.json();
+    if (typeof j === 'string') j = JSON.parse(j);
+    const loc = (j.Records || j.records).SeaSurfaceObs.Location.find(l => l.Station.StationID === id);
+    const rows = loc.StationObsTimes.StationObsTime.map(t => {
+      const e = t.WeatherElements, a = e.PrimaryAnemometer || {};
+      return { ms: new Date(t.DateTime).getTime(), h: parseFloat(e.WaveHeight), period: parseFloat(e.WavePeriod), gust: parseFloat(a.MaximumWindScale) };
+    }).filter(r => r.ms <= Date.now() && isFinite(r.h)).sort((a, b) => b.ms - a.ms);
+    if (!rows.length) throw new Error('empty');
+    return rows[0];
+  };
+  LAMP.sea = (await Promise.allSettled(['C6AH2', '46694A'].map(one))).filter(r => r.status === 'fulfilled').map(r => r.value);
+  updateLamp();
+}
+
+// 新北市特報：讀取成功但沒有特報 ≠ 讀取失敗
+async function loadWarn() {
+  try {
+    const res = await fetch(`https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0033-001?Authorization=${CWA_KEY}`);
+    if (!res.ok) throw new Error('warn');
+    const loc = (await res.json()).records.location.find(l => l.locationName.includes('新北'));
+    if (!loc || !loc.hazardConditions || !Array.isArray(loc.hazardConditions.hazards)) throw new Error('format');
+    const cst = t => new Date(t.replace(' ', 'T') + '+08:00').getTime(), now = Date.now();
+    const list = loc.hazardConditions.hazards
+      .filter(z => !(cst(z.validTime.endTime) < now) && !(cst(z.validTime.startTime) > now + 3 * 3600000))
+      .map(z => z.info.phenomena).filter(p => /颱風|強風|雨|雷/.test(p));
+    LAMP.warn = { at: now, list: [...new Set(list)] };
+  } catch (e) { LAMP.warn = null; }
+  updateLamp();
+}
+function refreshLive() { loadWeather(); loadWave(); loadWarn(); }
+
 // ════════════════════════════════════════════════════════════
-// 潮汐引擎 v4
+// 潮汐引擎 v5
 // ════════════════════════════════════════════════════════════
 const TIDE = (() => {
+  // ── 潮汐函數 v5（2026-12-21）────────────────────────────
+  // 沿用原本 12 個分潮的調和函數；每次開網頁用氣象署未來約 30 天的
+  // 滿乾潮「時間＋潮高」重新校正，30 天以後就用校正後的函數往外推算。
   const J1900 = Date.UTC(1900, 0, 1, 0, 0, 0);
   const DEG   = Math.PI / 180;
-  let DC = (() => {
-    try {
-      const saved = localStorage.getItem('tide_dc');
-      const savedDate = localStorage.getItem('tide_dc_date');
-      if (saved && savedDate) {
-        const ageDays = (Date.now() - new Date(savedDate).getTime()) / 86400000;
-        if (ageDays < 35) return parseFloat(saved);
-      }
-    } catch(e) {}
-    return 9.2718;
-  })();
+  const LS_KEY = 'tide_cal_v5';
+  // 原本的 12 個分潮（a 振幅 cm、p 相位、s 角速度）
   const C = [
-    { a: 36.4704, p:  35.0489, s: 28.9841042 },
-    { a: 14.1058, p:   6.5807, s: 30.0000000 },
-    { a: 10.9160, p: 329.0760, s: 28.4397295 },
-    { a: 28.3464, p:  88.5826, s: 15.0410686 },
-    { a: 30.2038, p:  85.5780, s: 13.9430356 },
-    { a:  6.0081, p: 110.5001, s: 30.0821373 },
-    { a: 10.5554, p: 138.6562, s: 14.9589314 },
-    { a:  6.8689, p:  39.3351, s: 13.3986609 },
-    { a:  5.6236, p: 316.6118, s: 57.9682084 },
-    { a:  3.0552, p: 258.1443, s: 58.9841042 },
-    { a:  7.9305, p: 185.1380, s:  1.0980331 },
-    { a:  6.3437, p:  55.2399, s:  0.5443747 },
+    { n: 'M2',  a: 36.4704, p:  35.0489, s: 28.9841042 },
+    { n: 'S2',  a: 14.1058, p:   6.5807, s: 30.0000000 },
+    { n: 'N2',  a: 10.9160, p: 329.0760, s: 28.4397295 },
+    { n: 'K1',  a: 28.3464, p:  88.5826, s: 15.0410686 },
+    { n: 'O1',  a: 30.2038, p:  85.5780, s: 13.9430356 },
+    { n: 'K2',  a:  6.0081, p: 110.5001, s: 30.0821373 },
+    { n: 'P1',  a: 10.5554, p: 138.6562, s: 14.9589314 },
+    { n: 'Q1',  a:  6.8689, p:  39.3351, s: 13.3986609 },
+    { n: 'M4',  a:  5.6236, p: 316.6118, s: 57.9682084 },
+    { n: 'MS4', a:  3.0552, p: 258.1443, s: 58.9841042 },
+    { n: 'Mf',  a:  7.9305, p: 185.1380, s:  1.0980331 },
+    { n: 'Mm',  a:  6.3437, p:  55.2399, s:  0.5443747 },
   ];
+  // K2 與 S2、P1 與 K1 週期太接近，30 天資料分不開，
+  // 所以用天文潮固定比例跟著大分潮一起校正，長期推算才不會跑掉。
+  const LINK = { K2: { to: 'S2', r: 0.272, dp: 159.621 }, P1: { to: 'K1', r: 0.331, dp: 20.379 } };
+  // 內建校正值：連不上氣象署、又沒有舊校正時使用
+  const BUILTIN = { date: '2026-12-21', err: 3, dc: {"2026":-21.875,"2027":-3.368},
+    k: [[38.6823,62.7093],[10.741,89.5353],[10.2384,345.0529],[30.7259,106.1229],[27.0024,103.057],[2.9216,249.1563],[10.1703,126.5019],[6.7298,31.3421],[1.7003,201.8094],[0.5402,160.0106],[1.8517,231.4683],[0.8658,317.9309]] };
+
+  let cal = null;
+  function valid(c) {
+    return !!c && Array.isArray(c.k) && c.k.length === C.length &&
+      c.k.every(x => isFinite(x[0]) && isFinite(x[1])) && c.dc && Object.keys(c.dc).length > 0 &&
+      Object.values(c.dc).every(isFinite);
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (valid(saved)) cal = saved;
+  } catch (e) {}
+  if (!cal || cal.date < BUILTIN.date) cal = BUILTIN;
+
+  function yearCST(ms) { return new Date(ms + 8 * 3600000).getUTCFullYear(); }
+  function dcOf(ms) {
+    const y = yearCST(ms), ys = Object.keys(cal.dc).map(Number).sort((a, b) => a - b);
+    if (cal.dc[y] !== undefined) return cal.dc[y];
+    return cal.dc[y < ys[0] ? ys[0] : ys[ys.length - 1]];
+  }
   function at(utcMs) {
     const t = (utcMs - J1900) / 3600000;
-    let h = DC;
-    for (const c of C) h += c.a * Math.cos(c.s * t * DEG - c.p * DEG);
+    let h = dcOf(utcMs);
+    for (let i = 0; i < C.length; i++) h += cal.k[i][0] * Math.cos((C[i].s * t - cal.k[i][1]) * DEG);
     return h;
   }
   function dayPts(dateStr) {
     const [y, mo, d] = dateStr.split('-').map(Number);
     const t0 = Date.UTC(y, mo - 1, d, -8, 0, 0);
-    return Array.from({ length: 1441 }, (_, m) => ({ m, h: at(t0 + m * 60000) }));
+    return Array.from({ length: 1441 }, (_, m) => ({ m, h: at(t0 + Math.min(m, 1439) * 60000 + (m > 1439 ? 59999 : 0)) }));
   }
   function events(pts) {
     const ev = [];
     for (let i = 1; i < pts.length - 1; i++) {
       const p = pts[i-1].h, c = pts[i].h, n = pts[i+1].h;
-      if (c > p && c > n) ev.push({ m: pts[i].m, h: c, type: 'high' });
-      if (c < p && c < n) ev.push({ m: pts[i].m, h: c, type: 'low'  });
+      if (c > p && c >= n) ev.push({ m: pts[i].m, h: c, type: 'high' });
+      if (c < p && c <= n) ev.push({ m: pts[i].m, h: c, type: 'low'  });
     }
     return ev;
   }
-  function calibrate(dateStr, officialArr) {
-    if (!officialArr || officialArr.length < 2) return;
-    const [y, mo, d] = dateStr.split('-').map(Number);
-    const t0 = Date.UTC(y, mo - 1, d, -8, 0, 0);
-    let sumDiff = 0;
-    for (const { timeMin, heightMSL } of officialArr) {
-      sumDiff += heightMSL - at(t0 + timeMin * 60000);
+  function solve(A, b) {
+    const n = b.length;
+    for (let i = 0; i < n; i++) {
+      let k = i;
+      for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[k][i])) k = r;
+      [A[i], A[k]] = [A[k], A[i]]; [b[i], b[k]] = [b[k], b[i]];
+      for (let r = i + 1; r < n; r++) {
+        const f = A[r][i] / A[i][i];
+        for (let c = i; c < n; c++) A[r][c] -= f * A[i][c];
+        b[r] -= f * b[i];
+      }
     }
-    const correction = sumDiff / officialArr.length;
-    if (Math.abs(correction) < 20) {
-      DC += correction * 0.4;
-      try {
-        localStorage.setItem('tide_dc', DC.toFixed(6));
-        localStorage.setItem('tide_dc_date', dateStr);
-      } catch(e) {}
+    for (let i = n - 1; i >= 0; i--) {
+      for (let c = i + 1; c < n; c++) b[i] -= A[i][c] * b[c];
+      b[i] /= A[i][i];
     }
+    return b;
   }
-  return { at, dayPts, events, calibrate };
+  /**
+   * 用官方 30 天滿乾潮校正。official = { 'YYYY-MM-DD': [{timeMin, heightMSL}] }
+   * 條件：曲線要通過官方潮高，而且在官方時間剛好是最高／最低點。
+   * 氣象署不同年度的潮高基準會有落差，所以每一年各自校正平均潮位。
+   */
+  function calibrate(official, todayStr) {
+    const obs = [];
+    for (const [ds, arr] of Object.entries(official || {})) {
+      const [y, mo, d] = ds.split('-').map(Number);
+      for (const e of arr) {
+        const ms = Date.UTC(y, mo - 1, d, -8, 0, 0) + e.timeMin * 60000;
+        if (isFinite(ms) && isFinite(e.heightMSL)) obs.push({ ms, h: e.heightMSL, y });
+      }
+    }
+    if (obs.length < 80) return null;                    // 不到約 20 天就不校正，沿用上次
+    const span = (Math.max(...obs.map(o => o.ms)) - Math.min(...obs.map(o => o.ms))) / 86400000;
+    if (span < 20) return null;
+    const years = [...new Set(obs.map(o => o.y))].sort();
+    const idx = n => C.findIndex(c => c.n === n);
+    const base = C.map(c => {
+      const L = LINK[c.n];
+      if (!L) return [c.a, c.p];
+      const m = C[idx(L.to)];
+      return [m.a * L.r, m.p + L.dp];
+    });
+    const groups = C.filter(c => !LINK[c.n]).map(c => [c.n, ...Object.keys(LINK).filter(k => LINK[k].to === c.n)]);
+    const nd = years.length, n = nd + 2 * groups.length;
+    const N = Array.from({ length: n }, () => Array(n).fill(0)), R = Array(n).fill(0);
+    const add = (row, y, w) => {
+      for (let i = 0; i < n; i++) { R[i] += w * row[i] * y; for (let j = 0; j < n; j++) N[i][j] += w * row[i] * row[j]; }
+    };
+    for (const o of obs) {
+      const t = (o.ms - J1900) / 3600000;
+      const val = years.map(y => (y === o.y ? 1 : 0)), slope = years.map(() => 0);
+      for (const g of groups) {
+        let a = 0, b = 0, da = 0, db = 0;
+        for (const name of g) {
+          const i = idx(name), th = (C[i].s * t - base[i][1]) * DEG, w = C[i].s * DEG;
+          a += base[i][0] * Math.cos(th);      b += base[i][0] * Math.sin(th);
+          da -= base[i][0] * w * Math.sin(th); db += base[i][0] * w * Math.cos(th);
+        }
+        val.push(a, b); slope.push(da, db);
+      }
+      add(val, o.h, 1);
+      add(slope, 0, 1);
+    }
+    // 平滑限制：長週期分潮最多小幅調整，其他以原本函數為起點
+    groups.forEach((g, i) => {
+      const lp = g[0] === 'Mf' || g[0] === 'Mm', A = base[idx(g[0])][0], sig = lp ? 3 : 20;
+      const w = 9 * A * A / (sig * sig), c = nd + 2 * i;
+      N[c][c] += w; R[c] += w * (lp ? 0 : 1); N[c+1][c+1] += w;
+    });
+    for (let i = 1; i < nd; i++) {                      // 某一年資料很少時，靠向相鄰年度
+      N[i][i] += 0.05; N[i-1][i-1] += 0.05; N[i][i-1] -= 0.05; N[i-1][i] -= 0.05;
+    }
+    const z = solve(N, R);
+    const next = { date: todayStr, k: [], dc: {} };
+    years.forEach((y, i) => { next.dc[y] = +z[i].toFixed(3); });
+    C.forEach((c, i) => {
+      const gi = groups.findIndex(g => g.includes(c.n)), a = z[nd + 2 * gi], b = z[nd + 2 * gi + 1];
+      next.k[i] = [+(base[i][0] * Math.hypot(a, b)).toFixed(4),
+                   +((((base[i][1] + Math.atan2(b, a) / DEG) % 360) + 360) % 360).toFixed(4)];
+    });
+    if (!valid(next)) return null;
+    // 驗收：校正後平均誤差要小於 10 cm，否則不採用
+    const old = cal; cal = next;
+    const err = obs.reduce((s, o) => s + Math.abs(at(o.ms) - o.h), 0) / obs.length;
+    if (!(err < 10)) { cal = old; return null; }
+    next.err = +err.toFixed(1);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch (e) {}
+    return next;
+  }
+  return { at, dayPts, events, calibrate, info: () => ({ date: cal.date, err: cal.err }) };
 })();
 
 async function fetchCWATide() {
-  const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-A0021-001?Authorization=${CWA_KEY}&format=JSON&locationName=金山`;
+  const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-A0021-001?Authorization=${CWA_KEY}&format=JSON&LocationName=${encodeURIComponent('新北市金山區')}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`CWA API ${res.status}`);
   return await res.json();
@@ -1817,23 +2015,17 @@ async function fetchCWATide() {
 
 function parseCWATide(json) {
   const result = {};
-  try {
-    const locs = json?.records?.Location ?? [];
-    for (const loc of locs) {
-      for (const daily of (loc.TideForecasts ?? [])) {
-        const date = daily.Date;
-        if (!result[date]) result[date] = [];
-        for (const t of (daily.Tide ?? [])) {
-          const [hh, mm] = (t.DateTime ?? '00:00').split(':').map(Number);
-          result[date].push({
-            timeMin:   hh * 60 + mm,
-            heightMSL: parseFloat(t.RelativeMeanSeaLevel ?? 0),
-            type:      t.TideType === '滿潮' ? 'high' : 'low',
-          });
-        }
-      }
+  const fc = (json?.records?.TideForecasts ?? []).find(f => f?.Location?.LocationName === '新北市金山區');
+  for (const daily of (fc?.Location?.TimePeriods?.Daily ?? [])) {
+    const list = [];
+    for (const t of (daily.Time ?? [])) {
+      const [hh, mm] = String(t.DateTime ?? '').slice(11, 16).split(':').map(Number);
+      const h = parseFloat(t.TideHeights?.AboveLocalMSL);
+      if (!isFinite(hh) || !isFinite(mm) || !isFinite(h)) continue;
+      list.push({ timeMin: hh * 60 + mm, heightMSL: h, type: t.Tide === '滿潮' ? 'high' : 'low' });
     }
-  } catch(e) {}
+    if (list.length) result[daily.Date] = list.sort((a, b) => a.timeMin - b.timeMin);
+  }
   return result;
 }
 
@@ -2068,7 +2260,7 @@ function drawTideChart(pts, nowMin, officialEvts) {
   ctx.strokeStyle = 'rgba(46,204,142,0.4)'; ctx.lineWidth = 1; ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = 'rgba(46,204,142,0.5)'; ctx.font = '8px system-ui';
-  ctx.fillText('採集線 30cm', 3, ty(30) - 2);
+  ctx.fillText('參考線 30cm', 3, ty(30) - 2);
   if (officialEvts && officialEvts.length > 0) {
     for (const ev of officialEvts) {
       const ex = tx(ev.timeMin), ey = ty(ev.heightMSL);
@@ -2116,16 +2308,12 @@ function renderTideForDate(ds) {
     const dayLo = Math.min(...pts.map(p => p.h));
     const dayHi = Math.max(...pts.map(p => p.h));
     const pct   = Math.max(0, Math.min(100, (curH - dayLo) / (dayHi - dayLo) * 100));
-    document.getElementById('tideNowVal').textContent = curH.toFixed(0) + ' cm';
+    document.getElementById('tideNowVal').textContent = (Math.round(curH) || 0) + ' cm';
     document.getElementById('tideBar').style.width = pct + '%';
     const rising = pts[Math.min(nowMin + 3, 1440)].h > pts[Math.max(nowMin - 3, 0)].h;
     document.getElementById('tideDirection').textContent = rising ? '⬆ 漲潮中' : '⬇ 退潮中';
     document.getElementById('tideBarLabel').textContent = '目前潮高';
-    const badge = document.getElementById('safetyBadge');
-    const safetyText = document.getElementById('safetyText');
-    if (curH < 30 && !rising) { badge.className = 'safety-badge green'; safetyText.textContent = '✅ 採集條件良好'; }
-    else if (curH < 60) { badge.className = 'safety-badge yellow'; safetyText.textContent = '⚠️ 待退潮，請注意'; }
-    else { badge.className = 'safety-badge red'; safetyText.textContent = '🔴 暫停採集，潮位偏高'; }
+    document.getElementById('safetyText').textContent = tideRefText(todayStr());
   } else {
     const h14   = pts[840].h;
     const dayLo = Math.min(...pts.map(p => p.h));
@@ -2136,18 +2324,12 @@ function renderTideForDate(ds) {
     document.getElementById('tideBarLabel').textContent = '14:00 潮高';
     document.getElementById('tideDirection').textContent = '';
     liveBar.classList.remove('hidden');
-    const badge = document.getElementById('safetyBadge');
-    const safetyText = document.getElementById('safetyText');
-    const lowEvts = calcEv.filter(e => e.type === 'low');
-    const bestLow = lowEvts.reduce((a, b) => (!a || b.h < a.h ? b : a), null);
-    if (bestLow && bestLow.h < 30) { badge.className = 'safety-badge green'; safetyText.textContent = `預估 ${fmtTime(Math.max(0, bestLow.m - 60))}–${fmtTime(Math.min(1440, bestLow.m + 60))} 可採集`; }
-    else if (bestLow && bestLow.h < 60) { badge.className = 'safety-badge yellow'; safetyText.textContent = `最低潮 ${fmtTime(bestLow.m)}，潮差偏小`; }
-    else { badge.className = 'safety-badge red'; safetyText.textContent = '該日潮位偏高，不建議採集'; }
+    document.getElementById('safetyText').textContent = tideRefText(ds);
   }
   const displayEvts = officialDay && officialDay.length > 0
     ? officialDay.map(e => ({ m: e.timeMin, h: e.heightMSL, type: e.type }))
     : calcEv;
-  const src = officialDay && officialDay.length > 0 ? '✅ CWA 官方' : '📐 諧波計算';
+  const src = officialDay && officialDay.length > 0 ? '✅ 氣象署資料' : '📐 函數推算';
   document.getElementById('tideSourceBadge').textContent = src;
   document.getElementById('tideEvents').innerHTML = displayEvts.map(e => `
     <div class="tide-event-item ${e.type}">
@@ -2156,8 +2338,56 @@ function renderTideForDate(ds) {
       <div class="tide-event-height">${e.h.toFixed(0)} cm</div>
     </div>`).join('') || '<div style="color:var(--text-dim);font-size:0.8rem;padding:4px;">載入中…</div>';
   document.getElementById('tideUpdateTime').textContent =
-    isToday ? `更新 ${String(nowCSTHour()).padStart(2,'0')}:${String(nowCSTMinute()).padStart(2,'0')} CST` : `諧波推算 · ${src}`;
+    isToday ? `更新 ${String(nowCSTHour()).padStart(2,'0')}:${String(nowCSTMinute()).padStart(2,'0')}（台灣時間）` : src;
+  document.getElementById('tideCalInfo').textContent = calInfoText(!!(officialDay && officialDay.length));
   drawTideChart(pts, nowMin, officialDay);
+}
+
+// 日出日落（台灣時間，分鐘）：用日期和金山經緯度計算，誤差約數分鐘
+function sunTimes(ds) {
+  const [y, mo, d] = ds.split('-').map(Number), D = Math.PI / 180, LAT = 25.224, LON = 121.628;
+  const n = (Date.UTC(y, mo - 1, d, 4) - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const L = 280.46 + 0.9856474 * n, g = (357.528 + 0.9856003 * n) * D;
+  const lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * D, eps = 23.439 * D;
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lam));
+  const ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / D;
+  const eot = ((((L - ra) % 360) + 540) % 360 - 180) * 4;
+  const ha = Math.acos((Math.sin(-0.833 * D) - Math.sin(LAT * D) * Math.sin(dec)) / (Math.cos(LAT * D) * Math.cos(dec))) / D;
+  const noon = 720 - eot + (120 - LON) * 4;
+  return { rise: Math.round(noon - ha * 4), set: Math.round(noon + ha * 4) };
+}
+// 某一天的滿乾潮：氣象署有資料就用官方，沒有就用校正後的函數
+function tideEventsOf(ds) {
+  const off = _cwaCache && _cwaCache[ds];
+  if (off && off.length) return off.map(e => ({ m: e.timeMin, h: e.heightMSL, type: e.type }));
+  return TIDE.events(TIDE.dayPts(ds));
+}
+// 白天可參考的退潮時段：日出後 30 分到日落前 60 分之間，乾潮前 1.5 小時到乾潮，潮高低於 30cm
+function dayWindows(ds) {
+  const sun = sunTimes(ds), lo = sun.rise + 30, hi = sun.set - 60;
+  return tideEventsOf(ds).filter(e => e.type === 'low' && e.h < 30 && e.m > lo && e.m - 90 < hi)
+    .map(e => ({ from: Math.max(lo, e.m - 90), to: Math.min(hi, e.m), low: e.m }))
+    .filter(w => w.to - w.from >= 30);
+}
+function tideRefText(ds) {
+  const w = dayWindows(ds);
+  if (!w.length) return '潮位參考：這天白天沒有合適的退潮時段';
+  return '潮位參考 ' + w.map(x => fmtTime(x.from) + '–' + fmtTime(x.to)).join('、') + '，下礁前請看現場風浪';
+}
+function updateNowTide() {
+  const today = todayStr(), now = nowCSTHour() * 60 + nowCSTMinute(), el = document.getElementById('nowTide');
+  const w = dayWindows(today).find(x => now < x.to);
+  if (w) { el.textContent = `🌊 今天白天退潮 ${fmtTime(w.from)}–${fmtTime(w.to)}`; return; }
+  for (let i = 1; i <= 15; i++) {
+    const ds = offsetDateStr(i), n = dayWindows(ds)[0];
+    if (n) { el.textContent = `🌊 今天已過，下次 ${+ds.slice(5, 7)}/${+ds.slice(8)} ${fmtTime(n.from)}–${fmtTime(n.to)}`; return; }
+  }
+  el.textContent = '🌊 近期白天沒有合適的退潮時段';
+}
+function calInfoText(official) {
+  const c = TIDE.info();
+  return official ? '滿乾潮時間是氣象署預報。曲線由潮汐函數計算。'
+                  : `這天超出氣象署預報範圍，由潮汐函數推算（${c.date} 校正），可能差半小時以上，出發前請再看一次。`;
 }
 
 async function loadTides() {
@@ -2165,15 +2395,16 @@ async function loadTides() {
   document.getElementById('tideDatePicker').value = today;
   updateDateBtn(today);
   renderTideForDate(today);
+  updateNowTide();
   try {
     const json   = await fetchCWATide();
     const parsed = parseCWATide(json);
     _cwaCache    = parsed;
-    const todayOff = parsed[today];
-    if (todayOff && todayOff.length >= 2) {
-      TIDE.calibrate(today, todayOff);
-      if (_viewDate === today) renderTideForDate(today);
-    }
+    LAMP.tideOfficial = !!(parsed[today] && parsed[today].length >= 2);
+    TIDE.calibrate(parsed, today);          // 每次開網頁都用未來約 30 天的官方資料校正
+    renderTideForDate(_viewDate || today);
+    updateNowTide();
+    updateLamp();
   } catch(err) {}
 }
 
@@ -2182,16 +2413,49 @@ function tickTide() {
   const nowMin = nowCSTHour() * 60 + nowCSTMinute();
   const curH   = _tidePts[Math.min(nowMin, 1440)].h;
   const rising = _tidePts[Math.min(nowMin + 3, 1440)].h > _tidePts[Math.max(nowMin - 3, 0)].h;
-  document.getElementById('tideNowVal').textContent = curH.toFixed(0) + ' cm';
+  document.getElementById('tideNowVal').textContent = (Math.round(curH) || 0) + ' cm';
   document.getElementById('tideDirection').textContent = rising ? '⬆ 漲潮中' : '⬇ 退潮中';
-  document.getElementById('tideUpdateTime').textContent = `更新 ${String(nowCSTHour()).padStart(2,'0')}:${String(nowCSTMinute()).padStart(2,'0')} CST`;
+  document.getElementById('tideUpdateTime').textContent = `更新 ${String(nowCSTHour()).padStart(2,'0')}:${String(nowCSTMinute()).padStart(2,'0')}（台灣時間）`;
+  updateNowTide();
   drawTideChart(_tidePts, nowMin, _cwaCache ? (_cwaCache[todayStr()] || null) : null);
-  const badge = document.getElementById('safetyBadge');
-  const safetyText = document.getElementById('safetyText');
-  if (curH < 30 && !rising) { badge.className = 'safety-badge green'; safetyText.textContent = '✅ 採集條件良好'; }
-  else if (curH < 60) { badge.className = 'safety-badge yellow'; safetyText.textContent = '⚠️ 待退潮，請注意'; }
-  else { badge.className = 'safety-badge red'; safetyText.textContent = '🔴 暫停採集，潮位偏高'; }
+    document.getElementById('safetyText').textContent = tideRefText(todayStr());
 }
+
+// ════════════════════════════════════════════════════════════
+// 3 公分比對圈校正（悠遊卡短邊 5.4 公分）
+// ════════════════════════════════════════════════════════════
+const RING_KEY = 'ws_ring_cal_v1';
+function ringEnv() { return { w: screen.width, h: screen.height, dpr: Math.round((window.devicePixelRatio || 1) * 1000) / 1000 }; }
+function ringLoad() {
+  try { const c = JSON.parse(localStorage.getItem(RING_KEY) || 'null'); return c && c.px >= 180 && c.px <= 360 ? c : null; } catch (e) { return null; }
+}
+let _ringMem = null;
+function ringRender() {
+  const c = _ringMem || ringLoad(), e = ringEnv();
+  const zoomed = window.visualViewport && Math.abs(window.visualViewport.scale - 1) > 0.01;
+  const same = c && c.w === e.w && c.h === e.h && c.dpr === e.dpr && window.innerWidth <= window.innerHeight === c.portrait;
+  const show = !!c && same && !zoomed;
+  document.getElementById('ringView').hidden = !show;
+  document.getElementById('ringPaused').hidden = !c || show;
+  document.getElementById('calOpen').textContent = c ? '重新校正' : '沒帶尺？校正螢幕比對圈';
+  if (show) { const d = c.px * 30 / 54, r = document.getElementById('calRing'); r.style.width = d + 'px'; r.style.height = d + 'px'; }
+}
+function calToggle() {
+  const box = document.getElementById('calBox'); box.hidden = !box.hidden;
+  if (!box.hidden) { const c = _ringMem || ringLoad(); document.getElementById('calRange').value = c ? c.px : 300; calDraw(); }
+}
+function calDraw() { document.getElementById('calCard').style.width = document.getElementById('calRange').value + 'px'; }
+function calStep(d) { const r = document.getElementById('calRange'); r.value = +r.value + d; calDraw(); }
+function calSave() {
+  // 用實際畫出來的寬度，避免小螢幕被壓縮時存到錯的數字
+  const px = document.getElementById('calCard').getBoundingClientRect().width;
+  _ringMem = { px, portrait: window.innerWidth <= window.innerHeight, ...ringEnv() };
+  try { localStorage.setItem(RING_KEY, JSON.stringify(_ringMem)); } catch (e) {}
+  document.getElementById('calBox').hidden = true;
+  ringRender();
+}
+window.addEventListener('resize', ringRender);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', ringRender);
 
 // ════════════════════════════════════════════════════════════
 // 小旅行彈出視窗
@@ -2225,6 +2489,7 @@ function initTripSwipe() {
 
 function openTrip() {
   const overlay = document.getElementById('tripOverlay');
+  document.querySelectorAll('#tripSlider img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
   overlay.style.display = 'flex';
   overlay.classList.remove('hiding');
   document.getElementById('tripSheet').classList.remove('hiding');
@@ -2248,15 +2513,13 @@ function handleOverlayClick(e) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const seen = sessionStorage.getItem('trip_popup_seen');
-  if (!seen) {
-    setTimeout(() => { openTrip(); sessionStorage.setItem('trip_popup_seen', '1'); }, 3000);
-  }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadWeather();
+  updateLamp();
+  refreshLive();
+  setInterval(refreshLive, 20 * 60000);
+  setInterval(updateLamp, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshLive(); });
   loadTides();
+  ringRender();
   setInterval(tickTide, 60000);
   // 確保 canvas 在首次渲染時已取得正確寬度後，立刻補畫一次標線
   requestAnimationFrame(() => {

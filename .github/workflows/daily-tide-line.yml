@@ -18,10 +18,10 @@ jobs:
           TODAY=$(TZ='Asia/Taipei' date +%Y-%m-%d)
           TODAY_DISPLAY=$(TZ='Asia/Taipei' date +'%m/%d (%a)')
 
-          CWA_DATA=$(curl -s "https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-A0021-001?Authorization=${CWA_KEY}&format=JSON&locationName=%E9%87%91%E5%B1%B1")
+          CWA_DATA=$(curl -s "https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-A0021-001?Authorization=${CWA_KEY}&format=JSON&LocationName=%E6%96%B0%E5%8C%97%E5%B8%82%E9%87%91%E5%B1%B1%E5%8D%80")
 
           TIDE_TEXT=$(echo "$CWA_DATA" | jq -r --arg today "$TODAY" '
-            .records.TideForecasts[1].Location.TimePeriods.Daily[]
+            .records.TideForecasts[] | select(.Location.LocationName == "新北市金山區") | .Location.TimePeriods.Daily[]
             | select(.Date == $today)
             | .Time[]
             | (if .Tide == "滿潮" then "▲ 滿潮" else "▼ 乾潮" end)
